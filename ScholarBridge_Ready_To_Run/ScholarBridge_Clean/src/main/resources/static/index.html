@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScholarBridge | Scholarship Discovery</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="loginView" class="auth-layout">
+    <section class="brand-panel">
+      <div class="brand"><span class="brand-mark">S</span><span>Scholar<span class="gold">Bridge</span></span></div>
+      <div class="brand-copy"><p class="eyebrow gold">YOUR FUTURE, WITH MORE POSSIBILITIES</p><h1>Find the opportunities <span class="gold">meant for you.</span></h1><p>Discover scholarships that match your goals. Keep every opportunity organized in one place.</p></div>
+      <div class="stats"><div><strong>11</strong><span>Sample opportunities</span></div><div><strong>50+</strong><span>Institutions</span></div><div><strong>24/7</strong><span>Access</span></div></div>
+      <small>A smarter way to find financial support for your education.</small>
+    </section>
+    <section class="auth-form-wrap">
+      <form id="profileForm" class="auth-form">
+        <p class="eyebrow">WELCOME TO SCHOLARBRIDGE</p><h2>Start your journey</h2><p class="muted">Create your student profile to explore relevant opportunities.</p>
+        <div class="tabs"><button type="button" class="tab active" id="studentTab">Student</button><button type="button" class="tab" id="adminTab">Admin</button></div>
+        <div id="studentFields">
+          <label>Full name<input id="studentName" required value="" placeholder="Enter your full name"></label>
+          <label>Email address<input id="studentEmail" type="email" required placeholder="you@example.com"></label>
+          <label>Course<select id="course"><option>B.Tech</option><option>BCA</option><option>B.Sc</option><option>M.Sc</option><option>Any</option></select></label>
+          <div class="two-col"><label>Academic marks (%)<input id="marks" type="number" min="0" max="100" step="0.01" required placeholder="e.g. 91"></label><label>Annual family income (₹)<input id="income" type="number" min="0" required placeholder="e.g. 400000"></label></div>
+          <button class="primary full" type="submit">Explore scholarships <span>→</span></button>
+        </div>
+        <div id="adminFields" class="hidden"><label>Admin PIN<input id="adminPin" type="password" inputmode="numeric" placeholder="Enter admin PIN"></label><button class="primary full" type="button" id="adminLogin">Continue as admin →</button><p class="hint">Demo PIN: 2468</p></div>
+        <p id="loginError" class="error"></p><p class="fine-print">ScholarBridge is a scholarship discovery and bookmarking platform. It does not submit applications to providers.</p>
+      </form>
+    </section>
+  </div>
+
+  <div id="appView" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">S</span><span>Scholar<span class="gold">Bridge</span></span></div>
+      <div class="user-card"><div class="avatar" id="avatar">S</div><div><b id="sideName">Student</b><small id="sideEmail">student@example.com</small></div></div>
+      <p class="nav-label">WORKSPACE</p>
+      <button class="nav active" data-page="discover">⌕ <span>Discover</span></button>
+      <button class="nav" data-page="forMe">✦ <span>For me</span></button>
+      <button class="nav" data-page="saved">♡ <span>Saved scholarships</span></button>
+      <button class="nav hidden" id="adminNav" data-page="admin">⚙ <span>Admin</span></button>
+      <button class="nav logout" id="logout">↩ <span>Sign out</span></button>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><p class="eyebrow">SCHOLARSHIP DISCOVERY</p><h2 id="pageTitle">Explore opportunities</h2></div><div class="connection"><span class="dot"></span> Connected <span class="avatar small" id="topAvatar">S</span></div></header>
+      <section class="welcome"><p class="eyebrow gold">YOUR NEXT STEP STARTS HERE</p><h2 id="welcomeTitle">Welcome. Find your next opportunity.</h2><p>Browse, compare eligibility and save scholarships to revisit later.</p><span class="sparkle">✦</span></section>
+      <section class="metric-grid"><article class="metric"><span class="metric-icon">▤</span><div><small>Available scholarships</small><strong id="totalCount">—</strong></div></article><article class="metric"><span class="metric-icon gold-bg">✦</span><div><small>Matching your profile</small><strong id="matchCount">—</strong></div></article><article class="metric"><span class="metric-icon pink-bg">♡</span><div><small>Saved by you</small><strong id="savedCount">—</strong></div></article></section>
+      <section class="content-head"><div><h3 id="sectionTitle">Explore scholarships</h3><p class="muted" id="sectionSubtitle">Find opportunities from different providers.</p></div><input id="searchBox" class="search" placeholder="⌕  Search by name, provider or course..."></section>
+      <div id="notice" class="notice hidden"></div>
+      <section id="scholarshipList" class="scholarship-grid"></section>
+      <section id="adminPanel" class="admin-panel hidden"><h3>Add a scholarship</h3><form id="addForm" class="admin-form">
+        <label>Scholarship name<input name="name" required></label><label>Provider<input name="provider" required></label><label>Minimum marks (%)<input name="minimumMarks" type="number" min="0" max="100" step="0.01" required></label><label>Maximum family income (₹)<input name="maximumIncome" type="number" min="0" required></label><label>Eligible course<select name="eligibleCourse" required><option>B.Tech</option><option>BCA</option><option>B.Sc</option><option>M.Sc</option><option>Any</option></select></label><label>Amount (₹)<input name="amount" type="number" min="0" required></label><label>Deadline<input name="deadline" type="date" required></label><button class="primary" type="submit">Add scholarship</button>
+      </form></section>
+      <footer>ScholarBridge • Scholarship discovery, made simpler.</footer>
+    </main>
+  </div>
+  <script src="/js/app.js"></script>
+</body>
+</html>

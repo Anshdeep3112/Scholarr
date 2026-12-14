@@ -1,0 +1,14 @@
+<< For 1st time need to configure github in our system
+
+git config --global user.name "Anshdeep3112"
+git config --global user.email "anshdeep3112@gmail.com"
+git config --global colour.ui auto
+
+git init
+
+
+
+
+
+
+git pull origin main
